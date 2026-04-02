@@ -72,9 +72,29 @@
                                             <div class="small text-muted">{{ experience.created_at }}</div>
                                         </div>
                                     </div>
+                                        {% if experience.photo %}
+                                        <img src="{{ experience.photo.url }}" alt="" height=auto>
+                                        {% endif %}
                                     <div class="col-lg-8">
                                         <div>{{ experience.body }}</div>
                                     </div>
+                                    <br>
+                                    <br>
+                                        <h4>댓글</h4>
+                                        <form method="POST" action="{% url 'create_comment' experience.id %}">
+                                            {% csrf_token %}
+                                            {{ comment_form.as_table }}
+                                            <input type="submit" value="댓글 작성" />
+                                        </form>
+                                        <div>
+                                            <hr>
+                                            {% for comment in experience.comments.all %}
+                                            <p>{{ comment }}</p>
+                                            <a class="btn btn-primary text-uppercase" href="{% url 'update_comment' experience.id comment.id %}">수정</a>
+                                            <a class="btn btn-primary text-uppercase" href="{% url 'delete_comment' experience.id comment.id %}">삭제</a>
+                                            <hr>
+                                            {% endfor %}
+                                        </div>
                                 </div>
                             </div>
                         </div>
